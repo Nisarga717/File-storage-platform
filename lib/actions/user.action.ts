@@ -81,21 +81,24 @@ export const verifySecret = async({accountId,password}:{accountId:string,passwor
     }
 };
 
-export const getCurrentUser = async()=>{
-  const {databases, account} = await createSessionClient();
+export const getCurrentUser = async () => {
+  try {
+    const { databases, account } = await createSessionClient();
 
-  const result = await account.get();
-  
-  const user = await databases.listDocuments(
-    appwriteConfig.databaseId!,
-    appwriteConfig.usersCollectionId!,
-    [Query.equal("accountId",[result.$id])],
-  );
+    const result = await account.get();
 
-  if(user.total <= 0) return null;
+    const user = await databases.listDocuments(
+      appwriteConfig.databaseId!,
+      appwriteConfig.usersCollectionId!,
+      [Query.equal("accountId", [result.$id])],
+    );
 
-  return parseStringify(user.documents[0]);
+    if (user.total <= 0) return null;
 
+    return parseStringify(user.documents[0]);
+  } catch (error) {
+    return null;
+  }
 };
   
 export const signOutUser = async() => {
