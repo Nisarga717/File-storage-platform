@@ -15,9 +15,11 @@ const Sort = () => {
   const router = useRouter();
   const path = usePathname();
 
-  const handleSort = (value : string) => {
-    router.push(`${path}?sort=${value}`)
-  }
+  const handleSort = (value: string | null) => {
+    if (value) {
+      router.push(`${path}?sort=${value}`);
+    }
+  };
 
   return (
     <Select onValueChange={handleSort} defaultValue={sortTypes[0].value}>
