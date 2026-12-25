@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Input } from "./ui/input";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { getFiles } from "@/lib/actions/file.actions";
-import { Models } from "node-appwrite";
 import Thumbnail from "./Thumbnail";
 import FormattedDateTime from "./FormattedDateTime";
 import { useDebounce } from "use-debounce";
@@ -14,7 +13,7 @@ const Search = () => {
     const searchParams = useSearchParams();
     const searchQuery = searchParams.get("query") || "";
     const [query, setQuery] = useState(searchQuery);
-    const [results, setResults] = useState<Models.Document[]>([]);
+    const [results, setResults] = useState<FileDocument[]>([]);
     const [open, setOpen] = useState(false);
     const router = useRouter();
     const path = usePathname();
@@ -39,13 +38,7 @@ const Search = () => {
         fetchFiles();
     }, [debouncedQuery]);
 
-    useEffect(() => {
-        if (!searchQuery) {
-            setQuery("");
-        }
-    }, [searchQuery]);
-
-    const handleClickItem = (file: any) => {
+    const handleClickItem = (file: FileDocument) => {
         setOpen(false);
         setResults([]);
 
@@ -78,7 +71,7 @@ const Search = () => {
                 {open && (
                     <ul className="search-result">
                         {results.length > 0 ? (
-                            results.map((file: any) => (
+                            results.map((file: FileDocument) => (
                                 <li
                                     key={file.$id}
                                     className="flex items-center justify-between"

@@ -6,6 +6,7 @@ const FormattedDateTime = ({date , className} : {date : string , className? : st
     return (
         <p className={cn("body-1", "text-light-200", className)}>
             {formatDateTime(date)}
+            
         </p>
     )
 }

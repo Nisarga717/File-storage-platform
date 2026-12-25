@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useState } from "react";
 import Image from "next/image";
-import { Models } from "node-appwrite";
 import { actionsDropdownItems } from "@/constants";
 import { constructDownloadUrl } from "@/lib/utils";
 import Link from "next/link";
@@ -34,7 +33,7 @@ import { deleteFile } from "@/lib/actions/file.actions";
 
 
 
-const ActionsDropDown = ({file}:{file : Models.Document}) => {
+const ActionsDropDown = ({file}:{file : FileDocument}) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isDropDownOpen, setIsDropDownOpen] = useState(false);
     const [action , setAction] = useState<ActionType | null>(null);

@@ -36,7 +36,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-tailwindcss": "^3.18.3",
     "prettier": "^3.9.6",
     "tailwindcss": "^4",
     "tailwindcss-animate": "^1.0.7",

@@ -1,5 +1,4 @@
 import React from "react";
-import { Models } from "node-appwrite";
 import Thumbnail from "./Thumbnail";
 import FormattedDateTime from "./FormattedDateTime";
 import { convertFileSize } from "@/lib/utils";
@@ -8,9 +7,9 @@ import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import Image from "next/image";
 
-const ImageThumbnail = ({file}: {file: Models.Document}) => (
+const ImageThumbnail = ({file}: {file: FileDocument}) => (
     <div className="file-details-thumbnail">
-        <Thumbnail type={file.type} extension={file.extension} url={(file as any).url} />
+        <Thumbnail type={file.type} extension={file.extension} url={file.url} />
         <div className="flex flex-col">
             <p className="subtitle-2 mb-1">{file.name}</p>
             <FormattedDateTime date={file.$createdAt} className="caption" />
@@ -25,14 +24,16 @@ const DetailRow = ({label, value}: {label: string; value: string}) => (
     </div>
 )
  
-export const FileDetails = ({file}: {file: Models.Document}) => {
+export const FileDetails = ({file}: {file: FileDocument}) => {
+    const ownerName =
+        typeof file.owner === "string" ? "Unknown" : file.owner.fullName;
     return (
         <>
             <ImageThumbnail file={file} />
             <div className="space-y-4 px-2 pt-2">
                 <DetailRow label="Format:" value={file.extension} />
                 <DetailRow label="Size:" value={convertFileSize(file.size)} />
-                <DetailRow label="Owner:" value={file.owner.fullName} />
+                <DetailRow label="Owner:" value={ownerName} />
                 <DetailRow label="Last Modified:" value={formatDateTime(file.$updatedAt)} />
             </div>
         </>
@@ -40,7 +41,7 @@ export const FileDetails = ({file}: {file: Models.Document}) => {
 };
 
 interface Props {
-    file : Models.Document,
+    file : FileDocument,
     onInputChange : React.Dispatch<React.SetStateAction<string[]>>,
     onRemove : (email : string) => void;
 }

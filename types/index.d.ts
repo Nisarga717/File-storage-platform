@@ -1,27 +1,23 @@
-/* eslint-disable no-unused-vars */
 import { Models } from "node-appwrite";
 
-declare module "node-appwrite" {
-  namespace Models {
-    interface Document {
-      name: string;
-      url: string;
-      type: string;
-      extension: string;
-      size: number;
-      bucketFileId: string;
-      owner: {
-        $id: string;
-        fullName: string;
-        avatar: string;
-        email: string;
-      } | string;
-      users: string[];
-    }
-  }
-}
-
 declare global {
+  type FileDocument = Models.Document & {
+    name: string;
+    url: string;
+    type: FileType;
+    extension: string;
+    size: number;
+    accountId: string;
+    bucketFileId: string;
+    owner: {
+      $id: string;
+      fullName: string;
+      avatar: string;
+      email: string;
+    } | string;
+    users: string[];
+  };
+
   type FileType = 'document' | 'image' | 'video' | 'audio' | 'other';
 
   interface ActionType {
@@ -97,7 +93,7 @@ declare global {
   }
 
   interface ShareInputProps {
-    file: Models.Document;
+    file: FileDocument;
     onInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onRemove: (email: string) => void;
   }
