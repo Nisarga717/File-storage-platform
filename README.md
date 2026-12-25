@@ -2,7 +2,7 @@
   <img src="public/assets/icons/logo-full-brand.svg" alt="DataNest Logo" width="220" />
 </p>
 
-<h1 align="center">DataNest — Cloud File Storage & Management Platform</h1>
+<h1 align="center">File Storage & Management Platform</h1>
 
 <p align="center">
   A full-stack Google Drive clone for uploading, organizing, and sharing files — built with Next.js 16, Appwrite, and TypeScript.
